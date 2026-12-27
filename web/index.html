@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sidenote: answers with the passage beside them</title>
+    <meta
+      name="description"
+      content="Sidenote answers questions about your PDFs, markdown and HTML files, and sets the exact passage beside every statement."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/landing.ts"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/" class="wordmark">Sidenote</a>
+      <nav aria-label="Main">
+        <a href="#evaluation">Evaluation</a>
+        <a href="#api">API</a>
+        <a href="https://github.com/yatharthbajare/rag-document-intelligence">Source</a>
+        <a href="/app/">Workspace</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="opening">
+        <h1><span>Ask your documents.</span> <span>Check the answer.</span></h1>
+        <div class="pitch">
+          <p>
+            Sidenote answers questions about your PDFs, markdown and HTML files, and sets the exact
+            passage beside each statement. It’s for teams who have to be right before they act.
+          </p>
+          <form action="/app/" method="get">
+            <label for="q">Try it on four NIST publications about digital identity</label>
+            <div class="ask-row">
+              <input
+                id="q"
+                name="q"
+                required
+                minlength="3"
+                maxlength="1000"
+                autocomplete="off"
+                value="Does unlocking a phone count as a second factor?"
+              />
+              <button class="button">Ask the sample library</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="specimen" aria-labelledby="specimen-title">
+        <h2 id="specimen-title" class="visually-hidden">An answer, in place</h2>
+        <div class="page">
+          <p class="running">Authentication and Lifecycle Management (SP 800-63B), page 5</p>
+          <h3>4.2.2 Authenticator and Verifier Requirements</h3>
+          <p>
+            Verifiers operated by government agencies at AAL2 SHALL be validated to meet the
+            requirements of FIPS 140 Level 1.
+          </p>
+          <p>
+            <mark
+              >When a device such as a smartphone is used in the authentication process, the
+              unlocking of that device (typically done using a PIN or biometric) SHALL NOT be
+              considered one of the authentication factors.</mark
+            >
+            Generally, it is not possible for a verifier to know that the device had been locked or
+            if the unlock process met the requirements for the relevant authenticator type.
+          </p>
+        </div>
+        <aside class="margin">
+          <p class="question">Does unlocking a phone count as a second factor?</p>
+          <p>
+            No. The question says “phone” and the standard says “device such as a smartphone”, so
+            matching words alone ranked this passage fifth. Matching meaning ranked it first.
+          </p>
+        </aside>
+      </section>
+
+      <section class="method">
+        <h2>Four chances to find the right passage</h2>
+        <ol>
+          <li>
+            <h3>Split where the author did</h3>
+            <p>
+              Passages follow headings, clause numbers and PDF bookmarks, and keep their page and
+              section. Only text too long for one passage is divided by length.
+            </p>
+          </li>
+          <li>
+            <h3>Search by meaning and by word</h3>
+            <p>
+              Vector search catches a question phrased differently from the document. Keyword search
+              catches part numbers, clause numbers and names.
+            </p>
+          </li>
+          <li>
+            <h3>Read the finalists closely</h3>
+            <p>
+              A second model reads the question and each candidate together, and its ranking is
+              combined with the first.
+            </p>
+          </li>
+          <li>
+            <h3>Check what was written</h3>
+            <p>
+              Each statement is compared with the passage it cites. Missing sources, weak matches
+              and figures that don’t appear in the source are flagged on the answer.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="evidence" id="evaluation">
+        <div class="evidence-text">
+          <h2>The right passage comes first more often</h2>
+          <p>
+            24 plain-language questions that played no part in tuning, asked of the sample
+            library. The baseline is the usual tutorial pipeline with the same embedding model. Across
+            all 48 questions, tuning ones included, it was <span id="all-final"></span> against
+            <span id="all-baseline"></span>.
+          </p>
+        </div>
+        <figure>
+          <figcaption>Questions where the top passage holds the answer, out of 24</figcaption>
+          <dl class="bars" id="bars"></dl>
+        </figure>
+        <div class="limits">
+          <h3>Where it falls short</h3>
+          <p>
+            This is a small test on one subject, so expect different numbers on your files. In
+            <span id="missed"></span> of the 24, the answer wasn’t in the top six passages at all.
+            Without a language model connected, Sidenote quotes the
+            closest sentences, and some of those only sound on topic.
+          </p>
+          <p>
+            <a
+              href="https://github.com/yatharthbajare/rag-document-intelligence/tree/main/eval"
+              >Read the questions and run the evaluation yourself</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="api" id="api">
+        <div>
+          <h2>One request, one auditable answer</h2>
+          <p>
+            Everything the workspace does goes through the REST API. Every answer is logged with the
+            passages it used and the rank each step gave them, so you can explain it months later.
+          </p>
+          <p>
+            Runs on one machine without a GPU. Connect OpenAI, Anthropic or another provider for
+            written answers, or leave it off and no document text leaves your server.
+          </p>
+          <p><a href="/api/docs">Browse the API reference</a></p>
+        </div>
+        <pre tabindex="0" aria-label="Example request and response"><code>curl localhost:8000/api/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question": "Does unlocking a phone
+       count as a second factor?"}'
+
+{
+  "answered": true,
+  "statements": [{
+    "text": "When a device such as a smartphone…",
+    "citations": [{ "source": 2, "quote": "…" }],
+    "status": "supported"
+  }],
+  "sources": [{
+    "passage": { "page_start": 5, … },
+    "dense_rank": 1,
+    "keyword_rank": 5,
+    "rerank_rank": 2
+  }]
+}</code></pre>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p class="offer">Have documents people keep asking about?</p>
+      <div>
+        <p>
+          Sidenote is designed and built by Yatharth Bajare, an AI engineer who builds retrieval
+          systems and agents, and takes on freelance projects.
+        </p>
+        <p>
+          <a href="https://www.linkedin.com/in/yatharthbajare">Message Yatharth on LinkedIn</a>
+        </p>
+        <p class="credit">
+          Sample documents: NIST Special Publication 800-63-3 and its companion volumes, 2017.
+          Republished courtesy of the National Institute of Standards and Technology. A newer
+          revision exists, so don’t use this copy for compliance.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

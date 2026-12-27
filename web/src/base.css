@@ -1,0 +1,142 @@
+@import "@fontsource-variable/besley/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-sunk: #f1f3f4;
+  --ink: #16191d;
+  --ink-muted: #565e66;
+  --border: #d5dadd;
+  --border-strong: #7b848c; /* 3:1 on white, for input outlines */
+  --evidence: #ffe100; /* The one accent. It only ever marks evidence. */
+  --danger: #a8200d;
+
+  --display: "Besley Variable", "Rockwell", "Georgia", serif;
+  --body: "Atkinson Hyperlegible Next Variable", "Verdana", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+mark {
+  background: var(--evidence);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.08em 0;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button:hover:not(:disabled) {
+  background: #343a41;
+}
+.button:disabled {
+  background: var(--surface-sunk);
+  border-color: var(--border);
+  color: var(--ink-muted);
+}
+.button.quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.button.quiet:hover:not(:disabled) {
+  background: var(--surface-sunk);
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
