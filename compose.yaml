@@ -1,0 +1,10 @@
+services:
+  sidenote:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["library:/app/data"]
+    env_file:
+      - path: .env
+        required: false
+volumes:
+  library:
