@@ -13,12 +13,12 @@
   </head>
   <body>
     <header class="masthead">
-      <a href="/" class="wordmark">Sidenote</a>
+      <a href="./" class="wordmark">Sidenote</a>
       <nav aria-label="Main">
         <a href="#evaluation">Evaluation</a>
         <a href="#api">API</a>
         <a href="https://github.com/yatharthbajare/rag-document-intelligence">Source</a>
-        <a href="/app/">Workspace</a>
+        <a href="app/">Workspace</a>
       </nav>
     </header>
 
@@ -30,7 +30,7 @@
             Sidenote answers questions about your PDFs, markdown and HTML files, and sets the exact
             passage beside each statement. It’s for teams who have to be right before they act.
           </p>
-          <form action="/app/" method="get">
+          <form action="app/" method="get">
             <label for="q">Try it on four NIST publications about digital identity</label>
             <div class="ask-row">
               <input
@@ -152,7 +152,7 @@
             Runs on one machine without a GPU. Connect OpenAI, Anthropic or another provider for
             written answers, or leave it off and no document text leaves your server.
           </p>
-          <p><a href="/api/docs">Browse the API reference</a></p>
+          <p><a id="api-reference" href="api/docs">Browse the API reference</a></p>
         </div>
         <pre tabindex="0" aria-label="Example request and response"><code>curl localhost:8000/api/ask \
   -H 'Content-Type: application/json' \

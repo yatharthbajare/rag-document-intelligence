@@ -11,6 +11,7 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "noEmit": true,
+    "paths": { "#backend": ["./src/app/api.ts"] },
     "types": ["vite/client"]
   },
   "include": ["src"]

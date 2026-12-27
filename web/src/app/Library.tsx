@@ -1,5 +1,5 @@
 import { type DragEvent, useRef, useState } from "react";
-import { ApiError, type Doc, loadSamples, remove, upload } from "./api";
+import { ApiError, type Doc, loadSamples, remove, upload } from "#backend";
 import { count } from "./format";
 
 interface Props {
@@ -9,13 +9,14 @@ interface Props {
   onChanged: () => Promise<void>;
   onOpen: (doc: Doc) => void;
   readOnly: boolean;
+  note?: string;
   maxMb: number;
 }
 
 const TYPES = { pdf: "PDF", markdown: "Markdown", html: "HTML" } as const;
 
 export function Library(props: Props) {
-  const { documents, excluded, onExclude, onChanged, onOpen, readOnly, maxMb } = props;
+  const { documents, excluded, onExclude, onChanged, onOpen, readOnly, note, maxMb } = props;
   const [busy, setBusy] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -135,6 +136,7 @@ export function Library(props: Props) {
         </ul>
       )}
 
+      {note && <p className="about">{note}</p>}
       {!readOnly && (
         <div className="add">
           <input

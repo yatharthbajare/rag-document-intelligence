@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ApiError, getPassages, type Passage } from "./api";
+import { ApiError, getPassages, type Passage } from "#backend";
 import { around, pages } from "./format";
 
 export interface Target {

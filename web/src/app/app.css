@@ -108,6 +108,10 @@ body,
   margin-top: 1rem;
   font-weight: 600;
 }
+.about {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
 .errors {
   margin-top: 1rem;
   padding-left: 0.75rem;

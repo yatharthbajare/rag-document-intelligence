@@ -25,7 +25,7 @@ export interface Source {
   relevance: number;
   dense_rank: number | null;
   keyword_rank: number | null;
-  rerank_rank: number;
+  rerank_rank: number | null; // The browser demo has no reranker.
 }
 
 export interface Citation {
@@ -58,6 +58,7 @@ export interface Health {
   read_only: boolean;
   needs_key: boolean;
   max_upload_mb: number;
+  note?: string;
 }
 
 export class ApiError extends Error {
@@ -130,6 +131,7 @@ export function takeEvents(buffer: string): { events: [string, unknown][]; rest:
 export interface AskHandlers {
   onSources: (sources: Source[]) => void;
   onText: (text: string) => void;
+  onStatus?: (status: string) => void;
 }
 
 export async function ask(

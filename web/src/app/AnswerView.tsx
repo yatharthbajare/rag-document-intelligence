@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Answer, Citation, Source } from "./api";
-import { count, pages } from "./format";
+import { count, pages, seconds } from "./format";
 import type { Target } from "./Reader";
 
 interface Props {
@@ -71,7 +71,7 @@ export function AnswerView({ answer, onOpen }: Props) {
           {quoted
             ? "Quoted word for word from your documents. No language model is connected, so read each quote in context."
             : `Written by ${answer.model} and checked against each source.`}{" "}
-          {(answer.total_ms / 1000).toFixed(1)} s.
+          Answered in {seconds(answer.total_ms)}.
         </p>
         {answer.sources.length > 0 && (
           <details>
@@ -115,6 +115,8 @@ function Note({ citation, source, showQuote, onOpen, onActive }: NoteProps) {
 }
 
 function Ranks({ sources, onOpen }: { sources: Source[]; onOpen: (source: Source) => void }) {
+  const keywords = sources.some((source) => source.keyword_rank !== null);
+  const reranked = sources.some((source) => source.rerank_rank !== null);
   return (
     <div className="scroll">
       <table>
@@ -122,8 +124,8 @@ function Ranks({ sources, onOpen }: { sources: Source[]; onOpen: (source: Source
           <tr>
             <th scope="col">Passage</th>
             <th scope="col">Meaning</th>
-            <th scope="col">Keywords</th>
-            <th scope="col">Close reading</th>
+            {keywords && <th scope="col">Keywords</th>}
+            {reranked && <th scope="col">Close reading</th>}
           </tr>
         </thead>
         <tbody>
@@ -135,8 +137,8 @@ function Ranks({ sources, onOpen }: { sources: Source[]; onOpen: (source: Source
                 </button>
               </th>
               <td>{source.dense_rank ?? "–"}</td>
-              <td>{source.keyword_rank ?? "–"}</td>
-              <td>{source.rerank_rank}</td>
+              {keywords && <td>{source.keyword_rank ?? "–"}</td>}
+              {reranked && <td>{source.rerank_rank}</td>}
             </tr>
           ))}
         </tbody>

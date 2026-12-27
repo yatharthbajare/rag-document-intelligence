@@ -10,7 +10,7 @@ import {
   type Health,
   saveKey,
   type Source,
-} from "./api";
+} from "#backend";
 import { AnswerView } from "./AnswerView";
 import { count } from "./format";
 import { Library } from "./Library";
@@ -27,6 +27,7 @@ interface Pending {
   question: string;
   sources: Source[] | null;
   text: string;
+  status: string;
 }
 
 const messageOf = (error: unknown) =>
@@ -78,13 +79,14 @@ export function App() {
     request.current = controller;
     setView("ask");
     setFailure(null);
-    setPending({ question: asked, sources: null, text: "" });
+    setPending({ question: asked, sources: null, text: "", status: "" });
     try {
       const answer = await ask(
         asked,
         selected.length === documents.length ? null : selected.map((d) => d.id),
         {
           onSources: (sources) => setPending((p) => p && { ...p, sources }),
+          onStatus: (status) => setPending((p) => p && { ...p, status }),
           onText: (partial) => setPending((p) => p && { ...p, text: partial }),
         },
         controller.signal,
@@ -137,7 +139,7 @@ export function App() {
   return (
     <div className="shell">
       <header className="top">
-        <a href="/" className="wordmark">
+        <a href="../" className="wordmark">
           Sidenote
         </a>
         <nav aria-label="Workspace">
@@ -159,6 +161,7 @@ export function App() {
         onChanged={refresh}
         onOpen={(doc) => setTarget({ documentId: doc.id, title: doc.title })}
         readOnly={health?.read_only ?? false}
+        note={health?.note}
         maxMb={health?.max_upload_mb ?? 20}
       />
 
@@ -272,9 +275,11 @@ function scope(selected: number, total: number): string {
 }
 
 function PendingView({ pending, documents }: { pending: Pending; documents: number }) {
-  const step = pending.sources
-    ? `Reading ${count(pending.sources.length, "passage")}…`
-    : `Searching ${count(documents, "document")}…`;
+  const step =
+    pending.status ||
+    (pending.sources
+      ? `Reading ${count(pending.sources.length, "passage")}…`
+      : `Searching ${count(documents, "document")}…`);
   return (
     <section className="answer" aria-busy="true">
       <h2>{pending.question}</h2>

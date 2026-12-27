@@ -35,3 +35,10 @@ const [baseline, final] = [rows[0]![1], rows.at(-1)![1]];
 fill("missed", total - final.held_out["hit@6"]);
 fill("all-final", final.all["hit@1"]);
 fill("all-baseline", baseline.all["hit@1"]);
+
+// The demo is a static site, so there is no live API reference to open.
+if (import.meta.env.MODE === "demo") {
+  document
+    .querySelector("#api-reference")!
+    .setAttribute("href", "https://github.com/yatharthbajare/rag-document-intelligence#api");
+}

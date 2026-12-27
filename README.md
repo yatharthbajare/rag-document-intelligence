@@ -6,6 +6,9 @@ Add PDF, markdown and HTML files, ask a question in plain language, and read the
 sections and pages it came from. It has a web workspace and a REST API, runs on one machine without
 a GPU, and works with or without a language model.
 
+**[Try the live demo](https://yatharthbajare.github.io/rag-document-intelligence/)**, with four NIST
+publications already loaded. It runs entirely in your browser.
+
 ![An answer in the workspace, with each statement beside its source](docs/workspace.png)
 
 ## Run it
@@ -87,6 +90,16 @@ question ───────────────────────�
 | Answer | Prompts the language model with numbered sources, or picks verbatim sentences without one. | [`answering.py`](src/sidenote/answering.py) |
 | Verify | Drops citations to sources that don't exist. Finds the quote behind each remaining one, and flags weak matches and figures that aren't in the source. | [`answering.py`](src/sidenote/answering.py) |
 | Log | Stores every answer with its passages, scores and the rank each step gave them. | [`store.py`](src/sidenote/store.py) |
+
+## The live demo
+
+The demo is a static site on GitHub Pages. `scripts/build_demo.py` parses and embeds the sample
+library ahead of time, and the page runs the embedding model itself with ONNX Runtime, so there is no
+server and no question leaves the visitor's device. The first question downloads about 40 MB.
+
+It is a lighter version: vector search only, with no keyword search, reranker, uploads or language
+model. Its quoted answers held up in the same test, containing the answer for 14 of the 24 held-out
+questions. [`pages.yml`](.github/workflows/pages.yml) publishes it on every push to `main`.
 
 ## API
 
